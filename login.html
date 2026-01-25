@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="image/icons8-learning-48.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#6b11cb 0%, #1156cd 100%);
+    padding: 20px;
+}
+
+.container{
+    display: flex;
+
+    width: 900px;
+    height: 530px;
+    background:white;
+    border-radius: 20px;
+    box-sizing: 10 15px 50px rgb(0, 0, 0);
+    border: 1px solid #6b11cb;
+                   
+    overflow: hidden;
+}
+
+.left-side{
+    flex: 1;
+    background: linear-gradient(135deg,#6b11cb 0%, #1156cd 100%);
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-side::before{
+    content: '';
+    position:absolute ;
+    width: 200px;
+    height: 200px;
+    background: rgba(225,255,255,0.2);
+    border-radius: 50%;
+    top: -50%;
+    left: -50%;
+}
+
+.left-side::after{
+    content: '';
+    position:absolute ;
+    width: 150px;
+    height: 150px;
+    background:rgba(255,255,255,0.1);
+    border-radius: 50%;
+    bottom: -50px;
+    right: -50%;
+
+}
+.welcome-text{
+    z-index: 1;
+}
+.welcome-text h1{
+    font-size: 2.5rem;
+
+}
+.welcome-text p{
+    font-size: 1.6rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* right side */
+.right-side{
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+.login-form h2{
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-align: center;
+}
+.form-group{
+    margin-bottom: 20px;
+    position: relative;
+}
+.form-group label{
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.input{
+    position:relative;
+}
+.input i{
+    position:absolute;
+    left: 15px;
+    top: 40%;
+    transform: translate(-50%);
+    color: #555;
+}
+.form-group input{
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+
+}
+
+.form-group input:focus{
+    border-color: #6a11cb;
+    box-shadow: 0 0 0 2px rgba(106,17,203,0.2);
+    outline: none;
+
+}
+.option{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+
+}
+.remember input{
+    margin-right: 8px;
+
+}
+.forget-password{
+    color: #6a11cb;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.forget-password:hover{
+    color: #2575fc;
+    text-decoration: underline;
+}
+
+.login-btn{
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg,#6b11cb 0%, #1156cd 100%);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.login-btn:hover{
+    transform: translate(-5px);
+    box-shadow: 0 5px 15px rgba(106,17,203,0.4);
+}
+
+.register{
+    text-align: center;
+    color: #555;
+
+}
+.register a{
+    color: #6a11cb;
+    text-decoration: none;
+    font-weight: 600;
+    transition:color 0.3s;
+}
+.register a:hover{
+    color: #2575fc;
+    text-decoration: underline;
+}
+
+.btn-close{
+   
+    margin-bottom: 700px;
+}
+
+@media (max-width: 575px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+       
+    }
+
+    /* LEFT SIDE */
+    .left-side {
+        padding: 30px 20px;
+        text-align: center;
+        
+    }
+
+    .welcome-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .welcome-text p {
+        font-size: 1rem;
+    }
+
+    /* RIGHT SIDE */
+    .right-side {
+        padding: 30px 20px;
+    }
+
+    .login-form h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    .form-group input {
+        padding: 12px 12px 12px 40px;
+        font-size: 0.95rem;
+    }
+
+    .option {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .login-btn {
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    .register {
+        font-size: 0.9rem;
+        margin-top: 15px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<a href="index.html"><button class="btn-close " style="padding: 5px 8px; border: none; color: white; background-color: #ff1949; font-size: 17px; border-radius: 8px;">Home</button></a>
+
+
+    <div class="container">
+        
+        <div class="left-side">
+            <div class="welcome-text">
+                <h1>Welcome Back!</h1>
+                <p>Sign in to access your account and continue your journey with us.We'er glad to have you back!</p>
+            </div>
+    
+        </div>
+        <div class="right-side">
+            <div class="login-form">
+                <h2>Login</h2>
+                <form action="">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input">
+                            <i class="fas fa-user"></i>
+                            <input type="Username" placeholder="Enter your Username!" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input">
+                            <i class="fas fa-lock"></i>
+                            <input type="Password" placeholder="Type your password" required>
+                        </div>
+                    </div>
+                    <div class="option">
+                        <div class="remember">
+                            <input type="checkbox">
+                            <label for="remeber">Remember me!</label>
+                        </div>
+                        <a href="#" class="forget-password">Forget Password</a>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                    <div class="register">
+                        Don't have an account? <a href="#">Register</a>
+                        <div class="divider">
+                            <span>or continue with</span>
+                        </div>
+                        <div class="social-login">
+                            <div class="socia-btn">
+
+                            </div>
+                            <div class="socia-btn">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>
